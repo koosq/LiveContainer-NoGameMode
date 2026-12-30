@@ -1,0 +1,71 @@
+name: Publish NoGameMode release
+
+# 在 GitHub 侧完成：下载上游官方 IPA -> 核对官方 SHA-256 -> 打 NoGameMode 补丁 -> 发布 Release。
+# 手动触发：Actions -> Publish NoGameMode release -> Run workflow。
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag"
+        default: "v3.8.18.6-nogamemode"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      UPSTREAM_REPO: 123huaiyy/LiveContainer-Ultimate
+      UPSTREAM_SHA_38186: f19342a1b3ab70281e8c0a04e6ade0de80408228d9e4caa8139d975a67cbbf53
+      UPSTREAM_SHA_38184: 64dd1e1c0b24b538efeafddf9bb8efd148aa1abf8fddf5f0e433a0519f4f5bb6
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download upstream IPAs and verify official SHA-256
+        run: |
+          set -euo pipefail
+          mkdir -p work/dist work/out
+          curl -fsSL -o work/up-3.8.18.6.ipa "https://github.com/${UPSTREAM_REPO}/releases/download/v3.8.18.6-ultimate/LiveContainer-SideStore-3.8.18-Ultimate.ipa"
+          echo "${UPSTREAM_SHA_38186}  work/up-3.8.18.6.ipa" | sha256sum -c -
+          curl -fsSL -o work/up-3.8.18.4.ipa "https://github.com/${UPSTREAM_REPO}/releases/download/v3.8.18.4-ultimate/LiveContainer-SideStore-3.8.18-Ultimate.ipa"
+          echo "${UPSTREAM_SHA_38184}  work/up-3.8.18.4.ipa" | sha256sum -c -
+
+      - name: Apply NoGameMode patch
+        run: |
+          set -euo pipefail
+          python3 scripts/patch_nogamemode.py work/up-3.8.18.6.ipa work/dist/LiveContainer-SideStore-3.8.18.6-Ultimate-NoGameMode.ipa
+          python3 scripts/patch_nogamemode.py work/up-3.8.18.4.ipa work/dist/LiveContainer-SideStore-3.8.18.4-Ultimate-NoGameMode.ipa
+
+      - name: Render release metadata
+        env:
+          TAG: ${{ inputs.tag }}
+        run: python3 scripts/render_release_meta.py --dist work/dist --packaging packaging --out work/out --tag "$TAG"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" \
+            work/dist/LiveContainer-SideStore-3.8.18.6-Ultimate-NoGameMode.ipa \
+            work/dist/LiveContainer-SideStore-3.8.18.4-Ultimate-NoGameMode.ipa \
+            patch_nogamemode.sh \
+            work/out/SHA256SUMS.txt \
+            work/out/nogamemode.json \
+            --title "3.8.18.6 去游戏模式补丁版（基于 Ultimate 3.8.18.6 纯净版）" \
+            --notes-file work/out/RELEASE_NOTES.md
+
+      - name: Verify published assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release view "$TAG" --json url,assets --jq '.url, (.assets[] | .name + " | " + (.size|tostring) + " | " + .state)'

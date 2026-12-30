@@ -1,0 +1,49 @@
+## LiveContainer-Ultimate NoGameMode · 3.8.18.6
+
+基于上游 [LiveContainer-Ultimate](https://github.com/123huaiyy/LiveContainer-Ultimate) **纯净版**（非 ThemeMod）v3.8.18.6 的修改版，关闭 IPA 内写死的系统游戏模式声明，使 iOS 不再在打开 LiveContainer 时自动进入游戏模式，避免干扰 Siri / Apple Intelligence 的后台调度。
+
+本 Release 由仓库内的 GitHub Actions 工作流 [`.github/workflows/publish.yml`](../blob/main/.github/workflows/publish.yml) 构建：下载上游官方 IPA → 核对官方 SHA-256 → 运行 `scripts/patch_nogamemode.py` → 上传资产（可完全复现）。
+
+### 修改内容（仅此两处 plist，其余文件字节级不变）
+
+| 文件 | 键 | 上游原值 | 本版 |
+| --- | --- | --- | --- |
+| `LiveContainer.app/Info.plist` | `GCSupportsGameMode` | `true` | `false` |
+| 同上 | `LSSupportsGameMode` | `true` | `false` |
+| 同上 | `LSApplicationCategoryType` | `public.app-category.games` | `public.app-category.education` |
+| `PlugIns/LiveProcess.appex/Info.plist` | `GCSupportsGameMode` | `true` | `false` |
+| 同上 | `LSSupportsGameMode` | `true` | `false` |
+
+另移除了上述两个 bundle 失效的旧 `_CodeSignature/CodeResources`，由 SideStore/AltStore 安装时用你自己的证书重签重建。
+
+### 资产
+
+| 资产 | 基于 | 大小（字节） | SHA-256 |
+| --- | --- | ---: | --- |
+| `LiveContainer-SideStore-3.8.18.6-Ultimate-NoGameMode.ipa` | v3.8.18.6-ultimate 纯净版（官方哈希 `{{UPSTREAM_SHA_6}}` 已核对） | {{SIZE_6}} | `{{SHA256_6}}` |
+| `LiveContainer-SideStore-3.8.18.4-Ultimate-NoGameMode.ipa` | v3.8.18.4-ultimate 纯净版（官方哈希 `{{UPSTREAM_SHA_4}}` 已核对） | {{SIZE_4}} | `{{SHA256_4}}` |
+| `patch_nogamemode.sh` | 复现脚本（macOS 自带 unzip/zip/plutil） | — | — |
+| `SHA256SUMS.txt` | 校验清单，`shasum -a 256 -c` 可直接使用 | — | — |
+| `nogamemode.json` | SideStore 更新源 | — | — |
+
+3.8.18.6 是推荐版本（上游最新，修复 ThemeMod 版「跟随系统外观」冷启动黑屏闪退）；3.8.18.4 仅作旧版对照保留。
+
+### 安装
+
+- **SideStore 导入**：下载 IPA 到「文件」→ SideStore「我的应用」→ `+` → 选 IPA → 提示保留扩展时选「保留扩展（Keep App Extensions）」。需由 SideStore 重新签名；覆盖安装同 Bundle ID `com.kdt.livecontainer`，建议先备份客体应用存档。
+- **SideStore 更新源**：添加 https://github.com/koosq/LiveContainer-NoGameMode/releases/latest/download/nogamemode.json （不要与上游 official `ultimate.json` 同时订阅）。
+
+### 验证
+
+安装后打开 LiveContainer → 设置 → 性能与 JIT 中心 →「系统游戏模式配置」应显示
+
+```
+部分缺失 (LS=false, GC=false, cat=public.app-category.education)
+```
+
+### 合规与许可
+
+- 修改版声明（2026-12-30，修改者 @koosq）：本资产为上游的修改版，非上游官方构建；与 LiveContainer、LiveContainer-Ultimate、SideStore、Apple 无关联或背书关系。
+- 许可证：**AGPL-3.0**（完整文本见仓库 `LICENSE`）。对应源码 = 上游源码（提交 `32018419d1af1431b39518f6201b9d00e56f23e3` / tag `v3.8.18.6-ultimate`）+ 本仓库 `patch_nogamemode.sh` / `scripts/patch_nogamemode.py`，详见 `NOTICE.md`。
+- 不包含任何 Apple ID、证书、私钥、描述文件或配对文件；原包为 ad-hoc 签名。
+- **未在真机实测重签安装与 Siri 恢复效果**；已完成解包、修改、重打包、完整性与逐文件哈希校验。
