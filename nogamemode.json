@@ -1,0 +1,76 @@
+{
+  "name": "LiveContainer Ultimate · NoGameMode",
+  "identifier": "com.koosq.livecontainer-nogamemode",
+  "iconURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/raw/v3.8.18.6-ultimate/LiveContainer/screenshots/AppIcon1024.png",
+  "sourceURL": "https://github.com/koosq/LiveContainer-NoGameMode/releases/latest/download/nogamemode.json",
+  "apps": [
+    {
+      "name": "LiveContainer Ultimate NoGameMode",
+      "bundleIdentifier": "com.kdt.livecontainer",
+      "developerName": "123huaiyy (upstream) · koosq (patch)",
+      "localizedDescription": "Ultimate 纯净版 · 关闭系统游戏模式声明 (LSSupportsGameMode/GCSupportsGameMode=false, education)",
+      "iconURL": "https://github.com/123huaiyy/LiveContainer-Ultimate/raw/v3.8.18.6-ultimate/LiveContainer/screenshots/AppIcon1024.png",
+      "versions": [
+        {
+          "version": "3.8.18",
+          "buildVersion": "3818.6",
+          "date": "2026-12-30",
+          "localizedDescription": "LiveContainer Ultimate · 3.8.18.6 · NoGameMode\n- 基于上游 v3.8.18.6-ultimate 纯净版，仅修改两处 Info.plist：GCSupportsGameMode/LSSupportsGameMode=false，LSApplicationCategoryType=public.app-category.education。\n- 不再触发 iOS 系统游戏模式，避免干扰 Siri / Apple Intelligence 的后台调度。\n- 未修改任何可执行文件与资源；安装时由 SideStore 重新签名。修改日期 2026-12-30，AGPL-3.0。",
+          "minOSVersion": "15.0",
+          "downloadURL": "https://github.com/koosq/LiveContainer-NoGameMode/releases/download/v3.8.18.6-nogamemode/LiveContainer-SideStore-3.8.18.6-Ultimate-NoGameMode.ipa",
+          "size": 87098670,
+          "sha256": "6119cd9eb40e2498aa02b6c11fbc2f3d9ef863f1c676e61a538d93ada0429794"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "application-identifier",
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access",
+          "com.apple.developer.healthkit.background-delivery",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.team-identifier",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NFCReaderUsageDescription": "The guest app is requesting for this permission.",
+          "NSAlarmKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSAppleMusicUsageDescription": "The guest app is requesting for this permission.",
+          "NSBluetoothAlwaysUsageDescription": "The guest app is requesting for this permission.",
+          "NSBluetoothPeripheralUsageDescription": "The guest app is requesting for this permission.",
+          "NSCalendarsFullAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSCalendarsWriteOnlyAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSCameraUsageDescription": "The guest app is requesting for this permission.",
+          "NSContactsUsageDescription": "The guest app is requesting for this permission.",
+          "NSFaceIDUsageDescription": "The guest app is requesting for this permission.",
+          "NSFallDetectionUsageDescription": "The guest app is requesting for this permission.",
+          "NSGKFriendListUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthClinicalHealthRecordsShareUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthShareUsageDescription": "The guest app is requesting for this permission.",
+          "NSHealthUpdateUsageDescription": "The guest app is requesting for this permission.",
+          "NSHomeKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSIdentityUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocalNetworkUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationTemporaryUsageDescriptionDictionary": "The guest app is requesting for this permission.",
+          "NSLocationUsageDescription": "The guest app is requesting for this permission.",
+          "NSLocationWhenInUseUsageDescription": "The guest app is requesting for this permission.",
+          "NSMicrophoneUsageDescription": "The guest app is requesting for this permission.",
+          "NSMotionUsageDescription": "The guest app is requesting for this permission.",
+          "NSNearbyInteractionAllowOnceUsageDescription": "The guest app is requesting for this permission.",
+          "NSNearbyInteractionUsageDescription": "The guest app is requesting for this permission.",
+          "NSPhotoLibraryAddUsageDescription": "The guest app is requesting for this permission.",
+          "NSPhotoLibraryUsageDescription": "The guest app is requesting for this permission.",
+          "NSRemindersFullAccessUsageDescription": "The guest app is requesting for this permission.",
+          "NSSensorKitUsageDescription": "The guest app is requesting for this permission.",
+          "NSSiriUsageDescription": "The guest app is requesting for this permission.",
+          "NSSpeechRecognitionUsageDescription": "The guest app is requesting for this permission.",
+          "NSUserTrackingUsageDescription": "The guest app is requesting for this permission."
+        }
+      }
+    }
+  ],
+  "news": []
+}
